@@ -337,9 +337,15 @@
       const handleTextSubmit = () => { if (!textInput.trim()) return setUploadError("請貼上 JSON"); processData(textInput); };
       
       const startQuiz = () => {
-        const selected = allQuestions.slice(0, config.questionCount);
+        // [重構：隨機洗牌機制] 對最外層大題進行洗牌，保持題組內的小題順序不變
+        const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
+        const selected = shuffled.slice(0, config.questionCount);
+        
         setQuizQuestions(selected);
-        setCurrentQuestionIndex(0); setUserAnswers({}); setTimeRemaining(config.timeLimitMinutes * 60); setAppState('quiz');
+        setCurrentQuestionIndex(0); 
+        setUserAnswers({}); 
+        setTimeRemaining(config.timeLimitMinutes * 60); 
+        setAppState('quiz');
       };
 
       useEffect(() => {
